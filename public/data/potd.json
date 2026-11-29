@@ -1,24 +1,58 @@
 {
-  "updatedAt": 1795769713,
+  "updatedAt": 1795942200,
   "today": {
-    "date": "2026-11-27",
-    "id": "3946",
-    "title": "Maximum Number of Items From Sale I",
-    "slug": "maximum-number-of-items-from-sale-i",
-    "url": "https://leetcode.com/problems/maximum-number-of-items-from-sale-i/",
-    "difficulty": "Medium",
+    "date": "2026-11-29",
+    "id": "2076",
+    "title": "Process Restricted Friend Requests",
+    "slug": "process-restricted-friend-requests",
+    "url": "https://leetcode.com/problems/process-restricted-friend-requests/",
+    "difficulty": "Hard",
     "rawTags": [
-      "Array",
-      "Dynamic Programming",
-      "Greedy"
+      "Union-Find",
+      "Graph Theory"
     ],
     "tags": [
-      "Arrays & Matrix / Grid",
-      "Dynamic Programming",
-      "Greedy"
+      "Union-Find (DSU)",
+      "Graphs"
     ]
   },
   "recent": [
+    {
+      "date": "2026-11-29",
+      "id": "2076",
+      "title": "Process Restricted Friend Requests",
+      "slug": "process-restricted-friend-requests",
+      "url": "https://leetcode.com/problems/process-restricted-friend-requests/",
+      "difficulty": "Hard",
+      "rawTags": [
+        "Union-Find",
+        "Graph Theory"
+      ],
+      "tags": [
+        "Union-Find (DSU)",
+        "Graphs"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "id": "3947",
+      "title": "Maximum Number of Items From Sale II",
+      "slug": "maximum-number-of-items-from-sale-ii",
+      "url": "https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Array",
+        "Greedy",
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Greedy",
+        "Sorting",
+        "Heap / Priority Queue"
+      ]
+    },
     {
       "date": "2026-11-27",
       "id": "3946",
