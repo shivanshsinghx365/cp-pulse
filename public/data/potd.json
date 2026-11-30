@@ -1,22 +1,42 @@
 {
-  "updatedAt": 1795942200,
+  "updatedAt": 1796032512,
   "today": {
-    "date": "2026-11-29",
-    "id": "2076",
-    "title": "Process Restricted Friend Requests",
-    "slug": "process-restricted-friend-requests",
-    "url": "https://leetcode.com/problems/process-restricted-friend-requests/",
-    "difficulty": "Hard",
+    "date": "2026-11-30",
+    "id": "1357",
+    "title": "Apply Discount Every n Orders",
+    "slug": "apply-discount-every-n-orders",
+    "url": "https://leetcode.com/problems/apply-discount-every-n-orders/",
+    "difficulty": "Medium",
     "rawTags": [
-      "Union-Find",
-      "Graph Theory"
+      "Array",
+      "Hash Table",
+      "Design"
     ],
     "tags": [
-      "Union-Find (DSU)",
-      "Graphs"
+      "Arrays & Matrix / Grid",
+      "Hash Table / Set",
+      "Design & Streams"
     ]
   },
   "recent": [
+    {
+      "date": "2026-11-30",
+      "id": "1357",
+      "title": "Apply Discount Every n Orders",
+      "slug": "apply-discount-every-n-orders",
+      "url": "https://leetcode.com/problems/apply-discount-every-n-orders/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Array",
+        "Hash Table",
+        "Design"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Hash Table / Set",
+        "Design & Streams"
+      ]
+    },
     {
       "date": "2026-11-29",
       "id": "2076",
