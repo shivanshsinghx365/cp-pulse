@@ -1,34 +1,56 @@
 {
-  "updatedAt": 1796146054,
+  "updatedAt": 1796251621,
   "today": {
-    "date": "2026-12-01",
-    "id": "1201",
-    "title": "Ugly Number III",
-    "slug": "ugly-number-iii",
-    "url": "https://leetcode.com/problems/ugly-number-iii/",
+    "date": "2026-12-02",
+    "id": "1202",
+    "title": "Smallest String With Swaps",
+    "slug": "smallest-string-with-swaps",
+    "url": "https://leetcode.com/problems/smallest-string-with-swaps/",
     "difficulty": "Medium",
     "rawTags": [
-      "Math",
-      "Binary Search",
-      "Combinatorics",
-      "Number Theory",
-      "Least Common Multiple",
-      "Euclidean Algorithm",
-      "Greatest Common Divisor",
-      "Inclusion-Exclusion Principle"
+      "Array",
+      "Hash Table",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Sorting"
     ],
     "tags": [
-      "Math",
-      "Binary / Ternary Search",
-      "Combinatorics & Counting",
-      "Number Theory & Mod",
-      "Least Common Multiple",
-      "Euclidean Algorithm",
-      "Greatest Common Divisor",
-      "Inclusion-Exclusion Principle"
+      "Arrays & Matrix / Grid",
+      "Hash Table / Set",
+      "Strings",
+      "DFS / BFS / Traversal",
+      "Union-Find (DSU)",
+      "Sorting"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-02",
+      "id": "1202",
+      "title": "Smallest String With Swaps",
+      "slug": "smallest-string-with-swaps",
+      "url": "https://leetcode.com/problems/smallest-string-with-swaps/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Union-Find",
+        "Sorting"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Hash Table / Set",
+        "Strings",
+        "DFS / BFS / Traversal",
+        "Union-Find (DSU)",
+        "Sorting"
+      ]
+    },
     {
       "date": "2026-12-01",
       "id": "1201",
