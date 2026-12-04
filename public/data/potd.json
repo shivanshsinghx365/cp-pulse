@@ -1,31 +1,58 @@
 {
-  "updatedAt": 1796251621,
+  "updatedAt": 1796349705,
   "today": {
-    "date": "2026-12-02",
-    "id": "1202",
-    "title": "Smallest String With Swaps",
-    "slug": "smallest-string-with-swaps",
-    "url": "https://leetcode.com/problems/smallest-string-with-swaps/",
-    "difficulty": "Medium",
+    "date": "2026-12-04",
+    "id": "3884",
+    "title": "First Matching Character From Both Ends",
+    "slug": "first-matching-character-from-both-ends",
+    "url": "https://leetcode.com/problems/first-matching-character-from-both-ends/",
+    "difficulty": "Easy",
     "rawTags": [
-      "Array",
-      "Hash Table",
-      "String",
-      "Depth-First Search",
-      "Breadth-First Search",
-      "Union-Find",
-      "Sorting"
+      "Two Pointers",
+      "String"
     ],
     "tags": [
-      "Arrays & Matrix / Grid",
-      "Hash Table / Set",
-      "Strings",
-      "DFS / BFS / Traversal",
-      "Union-Find (DSU)",
-      "Sorting"
+      "Two Pointers & Sliding Window",
+      "Strings"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-04",
+      "id": "3884",
+      "title": "First Matching Character From Both Ends",
+      "slug": "first-matching-character-from-both-ends",
+      "url": "https://leetcode.com/problems/first-matching-character-from-both-ends/",
+      "difficulty": "Easy",
+      "rawTags": [
+        "Two Pointers",
+        "String"
+      ],
+      "tags": [
+        "Two Pointers & Sliding Window",
+        "Strings"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "id": "1203",
+      "title": "Sort Items by Groups Respecting Dependencies",
+      "slug": "sort-items-by-groups-respecting-dependencies",
+      "url": "https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/",
+      "difficulty": "Hard",
+      "rawTags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Graph Theory",
+        "Topological Sort",
+        "Directed Acyclic Graph"
+      ],
+      "tags": [
+        "DFS / BFS / Traversal",
+        "Graphs",
+        "Directed Acyclic Graph"
+      ]
+    },
     {
       "date": "2026-12-02",
       "id": "1202",
