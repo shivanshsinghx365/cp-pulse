@@ -1,30 +1,42 @@
 {
-  "updatedAt": 1796547300,
+  "updatedAt": 1796637190,
   "today": {
-    "date": "2026-12-06",
-    "id": "2097",
-    "title": "Valid Arrangement of Pairs",
-    "slug": "valid-arrangement-of-pairs",
-    "url": "https://leetcode.com/problems/valid-arrangement-of-pairs/",
-    "difficulty": "Hard",
+    "date": "2026-12-07",
+    "id": "2086",
+    "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+    "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+    "url": "https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/",
+    "difficulty": "Medium",
     "rawTags": [
-      "Array",
-      "Depth-First Search",
-      "Graph Theory",
-      "Eulerian Circuit",
-      "Eulerian Path",
-      "Semi-Eulerian Graph"
+      "String",
+      "Dynamic Programming",
+      "Greedy"
     ],
     "tags": [
-      "Arrays & Matrix / Grid",
-      "DFS / BFS / Traversal",
-      "Graphs",
-      "Eulerian Circuit",
-      "Eulerian Path",
-      "Semi-Eulerian Graph"
+      "Strings",
+      "Dynamic Programming",
+      "Greedy"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-07",
+      "id": "2086",
+      "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+      "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+      "url": "https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "String",
+        "Dynamic Programming",
+        "Greedy"
+      ],
+      "tags": [
+        "Strings",
+        "Dynamic Programming",
+        "Greedy"
+      ]
+    },
     {
       "date": "2026-12-06",
       "id": "2097",
