@@ -1,24 +1,38 @@
 {
-  "updatedAt": 1796637190,
+  "updatedAt": 1796730824,
   "today": {
-    "date": "2026-12-07",
-    "id": "2086",
-    "title": "Minimum Number of Food Buckets to Feed the Hamsters",
-    "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
-    "url": "https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/",
+    "date": "2026-12-08",
+    "id": "2256",
+    "title": "Minimum Average Difference",
+    "slug": "minimum-average-difference",
+    "url": "https://leetcode.com/problems/minimum-average-difference/",
     "difficulty": "Medium",
     "rawTags": [
-      "String",
-      "Dynamic Programming",
-      "Greedy"
+      "Array",
+      "Prefix Sum"
     ],
     "tags": [
-      "Strings",
-      "Dynamic Programming",
-      "Greedy"
+      "Arrays & Matrix / Grid",
+      "Prefix Sum & Diff Array"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-08",
+      "id": "2256",
+      "title": "Minimum Average Difference",
+      "slug": "minimum-average-difference",
+      "url": "https://leetcode.com/problems/minimum-average-difference/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Array",
+        "Prefix Sum"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Prefix Sum & Diff Array"
+      ]
+    },
     {
       "date": "2026-12-07",
       "id": "2086",
