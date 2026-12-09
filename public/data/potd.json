@@ -1,22 +1,44 @@
 {
-  "updatedAt": 1796730824,
+  "updatedAt": 1796820627,
   "today": {
-    "date": "2026-12-08",
-    "id": "2256",
-    "title": "Minimum Average Difference",
-    "slug": "minimum-average-difference",
-    "url": "https://leetcode.com/problems/minimum-average-difference/",
-    "difficulty": "Medium",
+    "date": "2026-12-09",
+    "id": "2301",
+    "title": "Match Substring After Replacement",
+    "slug": "match-substring-after-replacement",
+    "url": "https://leetcode.com/problems/match-substring-after-replacement/",
+    "difficulty": "Hard",
     "rawTags": [
       "Array",
-      "Prefix Sum"
+      "Hash Table",
+      "String",
+      "String Matching"
     ],
     "tags": [
       "Arrays & Matrix / Grid",
-      "Prefix Sum & Diff Array"
+      "Hash Table / Set",
+      "Strings"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-09",
+      "id": "2301",
+      "title": "Match Substring After Replacement",
+      "slug": "match-substring-after-replacement",
+      "url": "https://leetcode.com/problems/match-substring-after-replacement/",
+      "difficulty": "Hard",
+      "rawTags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "String Matching"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Hash Table / Set",
+        "Strings"
+      ]
+    },
     {
       "date": "2026-12-08",
       "id": "2256",
