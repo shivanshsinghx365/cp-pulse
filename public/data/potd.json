@@ -1,25 +1,42 @@
 {
-  "updatedAt": 1796820627,
+  "updatedAt": 1796916357,
   "today": {
-    "date": "2026-12-09",
-    "id": "2301",
-    "title": "Match Substring After Replacement",
-    "slug": "match-substring-after-replacement",
-    "url": "https://leetcode.com/problems/match-substring-after-replacement/",
-    "difficulty": "Hard",
+    "date": "2026-12-10",
+    "id": "2295",
+    "title": "Replace Elements in an Array",
+    "slug": "replace-elements-in-an-array",
+    "url": "https://leetcode.com/problems/replace-elements-in-an-array/",
+    "difficulty": "Medium",
     "rawTags": [
       "Array",
       "Hash Table",
-      "String",
-      "String Matching"
+      "Simulation"
     ],
     "tags": [
       "Arrays & Matrix / Grid",
       "Hash Table / Set",
-      "Strings"
+      "Implementation & Simulation"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-10",
+      "id": "2295",
+      "title": "Replace Elements in an Array",
+      "slug": "replace-elements-in-an-array",
+      "url": "https://leetcode.com/problems/replace-elements-in-an-array/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Array",
+        "Hash Table",
+        "Simulation"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Hash Table / Set",
+        "Implementation & Simulation"
+      ]
+    },
     {
       "date": "2026-12-09",
       "id": "2301",
