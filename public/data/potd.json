@@ -1,22 +1,46 @@
 {
-  "updatedAt": 1797006466,
+  "updatedAt": 1797089914,
   "today": {
-    "date": "2026-12-11",
-    "id": "3983",
-    "title": "Subsequence After One Replacement",
-    "slug": "subsequence-after-one-replacement",
-    "url": "https://leetcode.com/problems/subsequence-after-one-replacement/",
+    "date": "2026-12-12",
+    "id": "3732",
+    "title": "Maximum Product of Three Elements After One Replacement",
+    "slug": "maximum-product-of-three-elements-after-one-replacement",
+    "url": "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/",
     "difficulty": "Medium",
     "rawTags": [
-      "Two Pointers",
-      "String"
+      "Array",
+      "Math",
+      "Greedy",
+      "Sorting"
     ],
     "tags": [
-      "Two Pointers & Sliding Window",
-      "Strings"
+      "Arrays & Matrix / Grid",
+      "Math",
+      "Greedy",
+      "Sorting"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-12",
+      "id": "3732",
+      "title": "Maximum Product of Three Elements After One Replacement",
+      "slug": "maximum-product-of-three-elements-after-one-replacement",
+      "url": "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Array",
+        "Math",
+        "Greedy",
+        "Sorting"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Math",
+        "Greedy",
+        "Sorting"
+      ]
+    },
     {
       "date": "2026-12-11",
       "id": "3983",
