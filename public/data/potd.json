@@ -1,24 +1,38 @@
 {
-  "updatedAt": 1797366157,
+  "updatedAt": 1797424087,
   "today": {
-    "date": "2026-12-15",
-    "id": "1992",
-    "title": "Find All Groups of Farmland",
-    "slug": "find-all-groups-of-farmland",
-    "url": "https://leetcode.com/problems/find-all-groups-of-farmland/",
+    "date": "2026-12-16",
+    "id": "3738",
+    "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+    "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+    "url": "https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/",
     "difficulty": "Medium",
     "rawTags": [
       "Array",
-      "Depth-First Search",
-      "Breadth-First Search",
-      "Matrix"
+      "Dynamic Programming"
     ],
     "tags": [
       "Arrays & Matrix / Grid",
-      "DFS / BFS / Traversal"
+      "Dynamic Programming"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-16",
+      "id": "3738",
+      "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+      "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+      "url": "https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Dynamic Programming"
+      ]
+    },
     {
       "date": "2026-12-15",
       "id": "1992",
