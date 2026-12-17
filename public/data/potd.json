@@ -1,22 +1,38 @@
 {
-  "updatedAt": 1797424087,
+  "updatedAt": 1797492033,
   "today": {
-    "date": "2026-12-16",
-    "id": "3738",
-    "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
-    "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
-    "url": "https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/",
+    "date": "2026-12-17",
+    "id": "3872",
+    "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+    "slug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
+    "url": "https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/",
     "difficulty": "Medium",
     "rawTags": [
       "Array",
-      "Dynamic Programming"
+      "Enumeration"
     ],
     "tags": [
       "Arrays & Matrix / Grid",
-      "Dynamic Programming"
+      "Brute Force & Enumeration"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-17",
+      "id": "3872",
+      "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+      "slug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
+      "url": "https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Array",
+        "Enumeration"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Brute Force & Enumeration"
+      ]
+    },
     {
       "date": "2026-12-16",
       "id": "3738",
