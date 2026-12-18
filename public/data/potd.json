@@ -1,22 +1,46 @@
 {
-  "updatedAt": 1797492033,
+  "updatedAt": 1797575998,
   "today": {
-    "date": "2026-12-17",
-    "id": "3872",
-    "title": "Longest Arithmetic Sequence After Changing At Most One Element",
-    "slug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
-    "url": "https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/",
-    "difficulty": "Medium",
+    "date": "2026-12-18",
+    "id": "3500",
+    "title": "Minimum Cost to Divide Array Into Subarrays",
+    "slug": "minimum-cost-to-divide-array-into-subarrays",
+    "url": "https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/",
+    "difficulty": "Hard",
     "rawTags": [
       "Array",
-      "Enumeration"
+      "Dynamic Programming",
+      "Prefix Sum",
+      "Li Chao Tree"
     ],
     "tags": [
       "Arrays & Matrix / Grid",
-      "Brute Force & Enumeration"
+      "Dynamic Programming",
+      "Prefix Sum & Diff Array",
+      "Li Chao Tree"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-18",
+      "id": "3500",
+      "title": "Minimum Cost to Divide Array Into Subarrays",
+      "slug": "minimum-cost-to-divide-array-into-subarrays",
+      "url": "https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/",
+      "difficulty": "Hard",
+      "rawTags": [
+        "Array",
+        "Dynamic Programming",
+        "Prefix Sum",
+        "Li Chao Tree"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Dynamic Programming",
+        "Prefix Sum & Diff Array",
+        "Li Chao Tree"
+      ]
+    },
     {
       "date": "2026-12-17",
       "id": "3872",
