@@ -1,26 +1,42 @@
 {
-  "updatedAt": 1797575998,
+  "updatedAt": 1797661042,
   "today": {
-    "date": "2026-12-18",
-    "id": "3500",
-    "title": "Minimum Cost to Divide Array Into Subarrays",
-    "slug": "minimum-cost-to-divide-array-into-subarrays",
-    "url": "https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/",
-    "difficulty": "Hard",
+    "date": "2026-12-19",
+    "id": "1961",
+    "title": "Check If String Is a Prefix of Array",
+    "slug": "check-if-string-is-a-prefix-of-array",
+    "url": "https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/",
+    "difficulty": "Easy",
     "rawTags": [
       "Array",
-      "Dynamic Programming",
-      "Prefix Sum",
-      "Li Chao Tree"
+      "Two Pointers",
+      "String"
     ],
     "tags": [
       "Arrays & Matrix / Grid",
-      "Dynamic Programming",
-      "Prefix Sum & Diff Array",
-      "Li Chao Tree"
+      "Two Pointers & Sliding Window",
+      "Strings"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-19",
+      "id": "1961",
+      "title": "Check If String Is a Prefix of Array",
+      "slug": "check-if-string-is-a-prefix-of-array",
+      "url": "https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/",
+      "difficulty": "Easy",
+      "rawTags": [
+        "Array",
+        "Two Pointers",
+        "String"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Two Pointers & Sliding Window",
+        "Strings"
+      ]
+    },
     {
       "date": "2026-12-18",
       "id": "3500",
