@@ -1,24 +1,40 @@
 {
-  "updatedAt": 1797661042,
+  "updatedAt": 1797747964,
   "today": {
-    "date": "2026-12-19",
-    "id": "1961",
-    "title": "Check If String Is a Prefix of Array",
-    "slug": "check-if-string-is-a-prefix-of-array",
-    "url": "https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/",
-    "difficulty": "Easy",
+    "date": "2026-12-20",
+    "id": "2104",
+    "title": "Sum of Subarray Ranges",
+    "slug": "sum-of-subarray-ranges",
+    "url": "https://leetcode.com/problems/sum-of-subarray-ranges/",
+    "difficulty": "Medium",
     "rawTags": [
       "Array",
-      "Two Pointers",
-      "String"
+      "Stack",
+      "Monotonic Stack"
     ],
     "tags": [
       "Arrays & Matrix / Grid",
-      "Two Pointers & Sliding Window",
-      "Strings"
+      "Stack / Monotonic Stack"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-20",
+      "id": "2104",
+      "title": "Sum of Subarray Ranges",
+      "slug": "sum-of-subarray-ranges",
+      "url": "https://leetcode.com/problems/sum-of-subarray-ranges/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Array",
+        "Stack",
+        "Monotonic Stack"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Stack / Monotonic Stack"
+      ]
+    },
     {
       "date": "2026-12-19",
       "id": "1961",
