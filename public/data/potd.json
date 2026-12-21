@@ -1,23 +1,38 @@
 {
-  "updatedAt": 1797747964,
+  "updatedAt": 1797837518,
   "today": {
-    "date": "2026-12-20",
-    "id": "2104",
-    "title": "Sum of Subarray Ranges",
-    "slug": "sum-of-subarray-ranges",
-    "url": "https://leetcode.com/problems/sum-of-subarray-ranges/",
-    "difficulty": "Medium",
+    "date": "2026-12-21",
+    "id": "2060",
+    "title": "Check if an Original String Exists Given Two Encoded Strings",
+    "slug": "check-if-an-original-string-exists-given-two-encoded-strings",
+    "url": "https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/",
+    "difficulty": "Hard",
     "rawTags": [
-      "Array",
-      "Stack",
-      "Monotonic Stack"
+      "String",
+      "Dynamic Programming"
     ],
     "tags": [
-      "Arrays & Matrix / Grid",
-      "Stack / Monotonic Stack"
+      "Strings",
+      "Dynamic Programming"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-21",
+      "id": "2060",
+      "title": "Check if an Original String Exists Given Two Encoded Strings",
+      "slug": "check-if-an-original-string-exists-given-two-encoded-strings",
+      "url": "https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/",
+      "difficulty": "Hard",
+      "rawTags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "tags": [
+        "Strings",
+        "Dynamic Programming"
+      ]
+    },
     {
       "date": "2026-12-20",
       "id": "2104",
