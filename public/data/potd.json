@@ -1,28 +1,42 @@
 {
-  "updatedAt": 1797924963,
+  "updatedAt": 1798010256,
   "today": {
-    "date": "2026-12-22",
-    "id": "3545",
-    "title": "Minimum Deletions for At Most K Distinct Characters",
-    "slug": "minimum-deletions-for-at-most-k-distinct-characters",
-    "url": "https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/",
-    "difficulty": "Easy",
+    "date": "2026-12-23",
+    "id": "2262",
+    "title": "Total Appeal of A String",
+    "slug": "total-appeal-of-a-string",
+    "url": "https://leetcode.com/problems/total-appeal-of-a-string/",
+    "difficulty": "Hard",
     "rawTags": [
       "Hash Table",
       "String",
-      "Greedy",
-      "Sorting",
-      "Counting"
+      "Dynamic Programming"
     ],
     "tags": [
       "Hash Table / Set",
       "Strings",
-      "Greedy",
-      "Sorting",
-      "Combinatorics & Counting"
+      "Dynamic Programming"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-23",
+      "id": "2262",
+      "title": "Total Appeal of A String",
+      "slug": "total-appeal-of-a-string",
+      "url": "https://leetcode.com/problems/total-appeal-of-a-string/",
+      "difficulty": "Hard",
+      "rawTags": [
+        "Hash Table",
+        "String",
+        "Dynamic Programming"
+      ],
+      "tags": [
+        "Hash Table / Set",
+        "Strings",
+        "Dynamic Programming"
+      ]
+    },
     {
       "date": "2026-12-22",
       "id": "3545",
