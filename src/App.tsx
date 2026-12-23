@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { User } from "firebase/auth";
 import {
   Activity,
@@ -15,6 +15,7 @@ import {
   Sun,
   TrendingUp,
   UserCheck,
+  X,
   Zap,
 } from "lucide-react";
 import {
@@ -126,6 +127,8 @@ export function App() {
   const [activeGuestMode, setActiveGuestMode] = useState(false);
   const [refreshingLive, setRefreshingLive] = useState(false);
   const [liveError, setLiveError] = useState<string | null>(null);
+  const [aiHints, setAiHints] = useState<Record<string, string>>({});
+  const fetchSeqRef = useRef(0);
 
   useEffect(() => {
     const isLight = theme === "light";
@@ -193,20 +196,56 @@ export function App() {
     asGuest: boolean,
     persistTarget?: { uid: string; baseSnap: OwnerSnapshot | null }
   ) {
+    const seq = ++fetchSeqRef.current;
     setRefreshingLive(true);
     setLiveError(null);
     try {
-      const [cfRes, acSubRes, lcRes, acRatingRes] = await Promise.all([
+      const [cfSettled, acSubSettled, lcSettled, acRatingSettled] = await Promise.allSettled([
         cfH.trim() ? fetchLiveCodeforces(cfH) : Promise.resolve(null),
         acH.trim() ? fetchLiveAtCoder(acH) : Promise.resolve([]),
-        lcH.trim() ? fetchLiveLeetCode(lcH).catch(() => null) : Promise.resolve(null),
-        acH.trim() ? fetchLiveAcRatingHistory(acH).catch(() => []) : Promise.resolve([]),
+        lcH.trim() ? fetchLiveLeetCode(lcH) : Promise.resolve(null),
+        acH.trim() ? fetchLiveAcRatingHistory(acH) : Promise.resolve([]),
       ]);
-      setLiveCf(cfRes);
-      setLiveAc(acSubRes);
-      setLiveLc(lcRes);
-      setLiveAcRating(acRatingRes);
+
+      // Drop stale responses if user signed out or triggered a newer fetch
+      if (seq !== fetchSeqRef.current) return;
+
+      const errors: string[] = [];
+      let cfRes: LiveCfResult | null = null;
+      let acSubRes: AcSubmission[] = [];
+      let lcRes: LiveLcResult | null = null;
+      let acRatingRes: AcRatingPoint[] = [];
+
+      if (cfSettled.status === "fulfilled") {
+        cfRes = cfSettled.value;
+        setLiveCf(cfRes);
+      } else {
+        errors.push(`Codeforces: ${cfSettled.reason instanceof Error ? cfSettled.reason.message : "fetch failed"}`);
+      }
+
+      if (acSubSettled.status === "fulfilled") {
+        acSubRes = acSubSettled.value;
+        setLiveAc(acSubRes);
+      } else {
+        errors.push("AtCoder submissions: fetch failed");
+      }
+
+      if (lcSettled.status === "fulfilled") {
+        lcRes = lcSettled.value;
+        setLiveLc(lcRes);
+      } else {
+        errors.push("LeetCode: proxy unavailable");
+      }
+
+      if (acRatingSettled.status === "fulfilled") {
+        acRatingRes = acRatingSettled.value;
+        setLiveAcRating(acRatingRes);
+      }
+
       setActiveGuestMode(asGuest);
+      if (errors.length > 0) {
+        setLiveError(errors.join(" · "));
+      }
 
       // Persist live-fetched LC, AtCoder rating, and CF summary back to Firestore for the owner
       if (!asGuest && persistTarget && (lcRes || acRatingRes.length > 0 || cfRes)) {
@@ -251,9 +290,13 @@ export function App() {
         saveOwnerSnapshot(persistTarget.uid, mergedSnap).catch(() => {});
       }
     } catch (e) {
-      setLiveError(e instanceof Error ? e.message : "Failed to fetch live handles");
+      if (seq === fetchSeqRef.current) {
+        setLiveError(e instanceof Error ? e.message : "Failed to fetch live handles");
+      }
     } finally {
-      setRefreshingLive(false);
+      if (seq === fetchSeqRef.current) {
+        setRefreshingLive(false);
+      }
     }
   }
 
@@ -281,9 +324,11 @@ export function App() {
           refreshLiveHandles(cfH, acH, lcH, false, { uid: u.uid, baseSnap: snap });
         }
       } else {
+        fetchSeqRef.current++; // invalidate any in-flight owner fetch
         setOwnerSettings({});
         setOwnerSnapshot(null);
         setProgress({});
+        setAiHints({});
         setLiveCf(null);
         setLiveAc([]);
         setLiveLc(null);
@@ -292,6 +337,7 @@ export function App() {
         setAcHandleInput("");
         setLcHandleInput("");
         setActiveGuestMode(false);
+        setRefreshingLive(false);
       }
     });
   }, []);
@@ -368,7 +414,13 @@ export function App() {
     };
     setProgress((prev) => ({ ...prev, [key]: next }));
     if (isOwner && user) {
-      await saveProblemProgress(user.uid, next);
+      try {
+        await saveProblemProgress(user.uid, next);
+      } catch (e) {
+        setLiveError(
+          `Could not sync "${patch.title}" to Firestore: ${e instanceof Error ? e.message : "unknown error"}`
+        );
+      }
     }
   }
 
@@ -541,7 +593,32 @@ export function App() {
 
         {/* Labeled Live Handle Analyzer Bar */}
         <section className="surface-card rounded-xl p-3.5 flex flex-col lg:flex-row lg:items-end justify-between gap-3">
-          <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_1fr_auto] gap-2.5 items-end flex-1 max-w-3xl">
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const cfH = cfHandleInput.trim();
+              const acH = acHandleInput.trim();
+              const lcH = lcHandleInput.trim();
+              if (refreshingLive || (!cfH && !acH && !lcH)) return;
+              await refreshLiveHandles(
+                cfH,
+                acH,
+                lcH,
+                !isOwner,
+                isOwner && user ? { uid: user.uid, baseSnap: ownerSnapshot } : undefined
+              );
+              if (isOwner && user) {
+                const nextSettings = { ...ownerSettings, cfHandle: cfH, acHandle: acH, lcHandle: lcH };
+                setOwnerSettings(nextSettings);
+                saveOwnerSettings(user.uid, nextSettings).catch((err) => {
+                  setLiveError(
+                    `Could not save handles to Firestore: ${err instanceof Error ? err.message : "unknown error"}`
+                  );
+                });
+              }
+            }}
+            className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_1fr_auto] gap-2.5 items-end flex-1 max-w-3xl"
+          >
             <div className="space-y-1">
               <label htmlFor="cf-handle-input" className="block text-xs font-medium text-muted-ui">
                 Codeforces Handle
@@ -579,30 +656,14 @@ export function App() {
               />
             </div>
             <button
-              onClick={async () => {
-                const cfH = cfHandleInput.trim();
-                const acH = acHandleInput.trim();
-                const lcH = lcHandleInput.trim();
-                await refreshLiveHandles(
-                  cfH,
-                  acH,
-                  lcH,
-                  !isOwner,
-                  isOwner && user ? { uid: user.uid, baseSnap: ownerSnapshot } : undefined
-                );
-                if (isOwner && user) {
-                  const nextSettings = { ...ownerSettings, cfHandle: cfH, acHandle: acH, lcHandle: lcH };
-                  setOwnerSettings(nextSettings);
-                  await saveOwnerSettings(user.uid, nextSettings);
-                }
-              }}
+              type="submit"
               disabled={refreshingLive || (!cfHandleInput.trim() && !acHandleInput.trim() && !lcHandleInput.trim())}
               className="pill-inactive text-xs px-3.5 py-2 rounded-lg font-medium inline-flex items-center justify-center gap-1.5 disabled:opacity-60 transition"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshingLive ? "animate-spin" : ""}`} />
               {refreshingLive ? "Syncing..." : "Fetch Live"}
             </button>
-          </div>
+          </form>
 
           <div className="text-xs text-muted-ui flex items-center gap-1.5 pb-1">
             {!isOwner && (
@@ -615,8 +676,15 @@ export function App() {
         </section>
 
         {liveError && (
-          <div className="badge-gap p-3 rounded-xl text-xs">
-            {liveError}
+          <div role="alert" className="badge-gap px-3.5 py-2.5 rounded-xl text-xs flex items-center justify-between gap-3">
+            <span>{liveError}</span>
+            <button
+              onClick={() => setLiveError(null)}
+              aria-label="Dismiss error"
+              className="opacity-75 hover:opacity-100 p-0.5 rounded shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
           </div>
         )}
 
@@ -675,6 +743,8 @@ export function App() {
             isOwner={isOwner}
             hasProfile={hasProfile}
             geminiKey={ownerSettings.geminiKey || ""}
+            aiHints={aiHints}
+            onSetAiHint={(key, text) => setAiHints((prev) => ({ ...prev, [key]: text }))}
             topicJumpFilter={topicJumpFilter}
             onClearTopicJump={() => setTopicJumpFilter("")}
             onUpdateProgress={handleUpdateProgress}

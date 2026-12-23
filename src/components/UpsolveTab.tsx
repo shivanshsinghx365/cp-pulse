@@ -17,6 +17,7 @@ import type {
 } from "../types";
 import { makeProblemKey } from "../lib/tags";
 import { difficultyBadgeClass } from "../lib/analyzer";
+import { fetchGeminiHint } from "../lib/liveApi";
 
 function formatMathToken(tex: string): string {
   return tex
@@ -91,8 +92,6 @@ function HintMarkdown({ text }: { text: string }) {
     </div>
   );
 }
-import { fetchGeminiHint } from "../lib/liveApi";
-
 interface Props {
   potd: PotdPayload | null;
   potdFollowUps: ContestQuestion[];
@@ -102,6 +101,8 @@ interface Props {
   isOwner: boolean;
   hasProfile: boolean;
   geminiKey: string;
+  aiHints: Record<string, string>;
+  onSetAiHint: (key: string, text: string) => void;
   topicJumpFilter: string;
   onClearTopicJump: () => void;
   onUpdateProgress: (
@@ -127,6 +128,8 @@ export function UpsolveTab({
   isOwner,
   hasProfile,
   geminiKey,
+  aiHints,
+  onSetAiHint,
   topicJumpFilter,
   onClearTopicJump,
   onUpdateProgress,
@@ -138,7 +141,6 @@ export function UpsolveTab({
   const [visibleLimit, setVisibleLimit] = useState(60);
   const [openNoteKey, setOpenNoteKey] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState("");
-  const [aiHints, setAiHints] = useState<Record<string, string>>({});
   const [aiLoading, setAiLoading] = useState<string | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
 
@@ -150,7 +152,24 @@ export function UpsolveTab({
     }
   }, [topicJumpFilter]);
 
+  useEffect(() => {
+    setVisibleLimit(60);
+  }, [bucket, statusFilter, levelFilter, search]);
+
   const weakSet = useMemo(() => new Set(weakTags), [weakTags]);
+
+  const bucketCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: 0 };
+    for (const item of upsolveQueue) {
+      const st = progress[item.key]?.status || "todo";
+      if (statusFilter === "open" && st === "done") continue;
+      if (statusFilter === "done" && st !== "done") continue;
+      if (statusFilter === "revisit" && st !== "revisit") continue;
+      counts.all = (counts.all || 0) + 1;
+      counts[item.bucket] = (counts[item.bucket] || 0) + 1;
+    }
+    return counts;
+  }, [upsolveQueue, progress, statusFilter]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -160,16 +179,27 @@ export function UpsolveTab({
         const isEarlyLc = item.platform === "LeetCode" && (item.slot === "Q1" || item.slot === "Q2");
         const isEarlyCf =
           item.platform === "Codeforces" &&
-          ((item.numericRating !== null && item.numericRating <= 1300) ||
-            /[A-B][12]?$/i.test(item.slot));
+          (item.numericRating !== null
+            ? item.numericRating <= 1300
+            : /[A-B][12]?$/i.test(item.slot));
         const isEarlyAc =
           item.platform === "AtCoder" &&
-          ((item.numericRating !== null && item.numericRating < 800) || /\b[ABC]$/i.test(item.slot));
+          (item.numericRating !== null
+            ? item.numericRating < 800
+            : /\b[ABC]$/i.test(item.slot));
         if (!isEarlyLc && !isEarlyCf && !isEarlyAc) return false;
       } else if (levelFilter === "late") {
         const isLateLc = item.platform === "LeetCode" && (item.slot === "Q3" || item.slot === "Q4");
-        const isLateCf = item.platform === "Codeforces" && item.numericRating !== null && item.numericRating > 1300;
-        const isLateAc = item.platform === "AtCoder" && item.numericRating !== null && item.numericRating >= 800;
+        const isLateCf =
+          item.platform === "Codeforces" &&
+          (item.numericRating !== null
+            ? item.numericRating > 1300
+            : /[C-G][12]?$/i.test(item.slot));
+        const isLateAc =
+          item.platform === "AtCoder" &&
+          (item.numericRating !== null
+            ? item.numericRating >= 800
+            : /\b[D-G]$/i.test(item.slot));
         if (!isLateLc && !isLateCf && !isLateAc) return false;
       }
       const st = progress[item.key]?.status || "todo";
@@ -196,7 +226,7 @@ export function UpsolveTab({
     setAiLoading(item.key);
     try {
       const text = await fetchGeminiHint(geminiKey, item);
-      setAiHints((prev) => ({ ...prev, [item.key]: text }));
+      onSetAiHint(item.key, text);
     } catch (e) {
       setAiError(e instanceof Error ? e.message : "Gemini request failed");
     } finally {
@@ -336,8 +366,15 @@ export function UpsolveTab({
       )}
 
       {aiError && (
-        <div className="badge-gap p-3 rounded-xl text-xs">
-          {aiError}
+        <div role="alert" className="badge-gap px-3.5 py-2.5 rounded-xl text-xs flex items-center justify-between gap-3">
+          <span>{aiError}</span>
+          <button
+            onClick={() => setAiError(null)}
+            aria-label="Dismiss AI error"
+            className="opacity-75 hover:opacity-100 p-0.5 rounded shrink-0"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
       )}
 
@@ -355,13 +392,16 @@ export function UpsolveTab({
               <button
                 key={id}
                 onClick={() => setBucket(id)}
-                className={`text-xs font-medium px-3 py-1.5 rounded-lg border transition ${
+                className={`text-xs font-medium px-3 py-1.5 rounded-lg border transition inline-flex items-center gap-1.5 ${
                   bucket === id
                     ? "btn-primary"
                     : "pill-inactive"
                 }`}
               >
-                {label}
+                <span>{label}</span>
+                <span className={`font-mono text-[11px] ${bucket === id ? "opacity-90" : "text-muted-ui"}`}>
+                  {bucketCounts[id] || 0}
+                </span>
               </button>
             ))}
           </div>
@@ -421,6 +461,26 @@ export function UpsolveTab({
         </div>
 
         <div className="space-y-2.5">
+          {filtered.length === 0 && (
+            <div className="surface-inset p-6 rounded-xl text-center space-y-2">
+              <div className="text-xs font-medium text-primary-ui">No matching questions</div>
+              <p className="text-xs text-muted-ui">
+                Try adjusting your search, slot filter, bucket, or status filter.
+              </p>
+              <button
+                onClick={() => {
+                  setBucket("all");
+                  setLevelFilter("all");
+                  setStatusFilter("open");
+                  setSearch("");
+                  if (topicJumpFilter) onClearTopicJump();
+                }}
+                className="pill-inactive text-xs px-3 py-1.5 rounded-lg font-medium hover:brightness-110 transition"
+              >
+                Reset filters
+              </button>
+            </div>
+          )}
           {filtered.slice(0, visibleLimit).map((item) => {
             const p = progress[item.key];
             const st = p?.status || "todo";

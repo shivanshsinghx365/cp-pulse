@@ -121,6 +121,7 @@ export function OwnerSettingsModal({
   const [acHandle, setAcHandle] = useState(settings.acHandle || "");
   const [lcHandle, setLcHandle] = useState(settings.lcHandle || "");
   const [snapMsg, setSnapMsg] = useState<string | null>(null);
+  const [saveErr, setSaveErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -131,6 +132,7 @@ export function OwnerSettingsModal({
     setAcHandle(settings.acHandle || "");
     setLcHandle(settings.lcHandle || "");
     setSnapMsg(null);
+    setSaveErr(null);
   }, [settings, open]);
 
   useEffect(() => {
@@ -147,6 +149,7 @@ export function OwnerSettingsModal({
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
+    setSaveErr(null);
     try {
       await onSave({
         geminiKey: geminiKey.trim(),
@@ -157,6 +160,8 @@ export function OwnerSettingsModal({
         lcHandle: lcHandle.trim(),
       });
       onClose();
+    } catch (err) {
+      setSaveErr(err instanceof Error ? err.message : "Failed to save settings to Firestore.");
     } finally {
       setBusy(false);
     }
@@ -294,6 +299,12 @@ export function OwnerSettingsModal({
             </p>
             {snapMsg && <div className="text-accent-ui font-medium">{snapMsg}</div>}
           </div>
+
+          {saveErr && (
+            <div className="badge-gap p-2.5 rounded-xl">
+              {saveErr}
+            </div>
+          )}
 
           <button
             type="submit"

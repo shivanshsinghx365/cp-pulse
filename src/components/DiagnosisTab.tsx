@@ -1,8 +1,17 @@
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight } from "lucide-react";
 import type { ProfileDiagnosis } from "../lib/analyzer";
 import type { OwnerSnapshot } from "../types";
 import type { LiveCfResult } from "../lib/liveApi";
+
+type SortKey = "tag" | "verdict" | "ok" | "fail" | "acRate" | "medRating" | "maxRating";
+
+const VERDICT_RANK: Record<string, number> = {
+  Gap: 3,
+  Capped: 2,
+  Untouched: 1,
+  Strong: 0,
+};
 
 interface Props {
   diagnosis: ProfileDiagnosis;
@@ -26,9 +35,41 @@ export function DiagnosisTab({
   onJumpToTopic,
 }: Props) {
   const [tagFilter, setTagFilter] = useState("");
-  const rows = diagnosis.cfAudit.filter(
-    (r) => !tagFilter.trim() || r.tag.toLowerCase().includes(tagFilter.trim().toLowerCase())
-  );
+  const [sortKey, setSortKey] = useState<SortKey>("ok");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
+
+  function handleSort(key: SortKey) {
+    if (sortKey === key) {
+      setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+    } else {
+      setSortKey(key);
+      setSortDir(key === "tag" ? "asc" : "desc");
+    }
+  }
+
+  function SortIcon({ col }: { col: SortKey }) {
+    if (sortKey !== col) return <ArrowUpDown className="w-3 h-3 opacity-45 shrink-0" />;
+    return sortDir === "asc" ? (
+      <ArrowUp className="w-3 h-3 text-accent-ui shrink-0" />
+    ) : (
+      <ArrowDown className="w-3 h-3 text-accent-ui shrink-0" />
+    );
+  }
+
+  const rows = useMemo(() => {
+    const q = tagFilter.trim().toLowerCase();
+    const filtered = diagnosis.cfAudit.filter((r) => !q || r.tag.toLowerCase().includes(q));
+    const mul = sortDir === "asc" ? 1 : -1;
+    return filtered.slice().sort((a, b) => {
+      if (sortKey === "tag") return mul * a.tag.localeCompare(b.tag);
+      if (sortKey === "verdict") return mul * ((VERDICT_RANK[a.verdict] ?? 0) - (VERDICT_RANK[b.verdict] ?? 0));
+      if (sortKey === "ok") return mul * (a.ok - b.ok) || (b.fail - a.fail);
+      if (sortKey === "fail") return mul * (a.fail - b.fail) || (a.acRate - b.acRate);
+      if (sortKey === "acRate") return mul * (a.acRate - b.acRate);
+      if (sortKey === "medRating") return mul * ((a.medRating ?? -1) - (b.medRating ?? -1));
+      return mul * ((a.maxRating ?? -1) - (b.maxRating ?? -1));
+    });
+  }, [diagnosis.cfAudit, tagFilter, sortKey, sortDir]);
 
   const badgeClass = (v: string) => {
     if (v === "Strong") return "badge-ok";
@@ -189,7 +230,7 @@ export function DiagnosisTab({
                   >
                     <span className="text-primary-ui truncate">{h.title}</span>
                     <span className="font-mono text-muted-ui shrink-0">
-                      {h.solved}/{h.total} · Rank {h.ranking} · <span className="text-accent-ui">{h.rating}</span>
+                      {h.solved}/{h.total} · Rank {h.ranking} · <span className="text-accent-ui">{Math.round(h.rating)}</span>
                     </span>
                   </div>
                 ))}
@@ -252,7 +293,7 @@ export function DiagnosisTab({
               })}
             </div>
           ) : (
-            <div className="text-xs text-muted-ui">LeetCode contest history loads from the owner snapshot.</div>
+            <div className="text-xs text-muted-ui">Enter a LeetCode handle above and click Fetch Live to inspect contest consistency.</div>
           )}
         </div>
       </div>
@@ -262,7 +303,7 @@ export function DiagnosisTab({
           <div>
             <h2 className="text-sm font-semibold text-primary-ui">Tag-by-Tag Codeforces Audit</h2>
             <p className="text-xs text-muted-ui">
-              Checks both AC rate and your highest solved rating per topic against your target ({targetCfRating}).
+              Checks both AC rate and your highest solved rating per topic against your target ({targetCfRating}). Click headers to sort or a topic to drill it.
             </p>
           </div>
           <input
@@ -278,29 +319,64 @@ export function DiagnosisTab({
           <table className="w-full text-xs border-collapse">
             <thead>
               <tr className="border-b border-slate-300/50 dark:border-slate-800 text-left text-muted-ui">
-                <th className="py-2 px-2.5">Topic</th>
-                <th className="py-2 px-2.5">Verdict</th>
-                <th className="py-2 px-2.5 text-right">OK</th>
-                <th className="py-2 px-2.5 text-right">Unsolved</th>
-                <th className="py-2 px-2.5 text-right">AC Rate</th>
-                <th className="py-2 px-2.5 text-right">Median</th>
-                <th className="py-2 px-2.5 text-right">Max Rating</th>
+                {(
+                  [
+                    ["tag", "Topic", "left"],
+                    ["verdict", "Verdict", "left"],
+                    ["ok", "OK", "right"],
+                    ["fail", "Unsolved", "right"],
+                    ["acRate", "AC Rate", "right"],
+                    ["medRating", "Median", "right"],
+                    ["maxRating", "Max Rating", "right"],
+                  ] as const
+                ).map(([col, label, align]) => (
+                  <th key={col} className={`py-2 px-2.5 ${align === "right" ? "text-right" : "text-left"}`}>
+                    <button
+                      type="button"
+                      onClick={() => handleSort(col)}
+                      className={`inline-flex items-center gap-1 hover:text-primary-ui transition font-semibold ${
+                        align === "right" ? "flex-row-reverse" : ""
+                      }`}
+                    >
+                      <span>{label}</span>
+                      <SortIcon col={col} />
+                    </button>
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
-              {rows.map((r) => (
-                <tr key={r.tag} className="border-b border-slate-300/30 dark:border-slate-800/50 hover:bg-slate-500/5 transition">
-                  <td className="py-2 px-2.5 font-medium text-primary-ui">{r.tag}</td>
-                  <td className="py-2 px-2.5">
-                    <span className={`px-2 py-0.5 rounded border ${badgeClass(r.verdict)}`}>{r.verdict}</span>
+              {rows.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="py-5 px-2.5 text-center text-muted-ui">
+                    No topics match &ldquo;{tagFilter}&rdquo;.
                   </td>
-                  <td className="py-2 px-2.5 text-right font-mono">{r.ok}</td>
-                  <td className="py-2 px-2.5 text-right font-mono text-gap-ui">{r.fail}</td>
-                  <td className="py-2 px-2.5 text-right font-mono">{r.ok + r.fail ? `${r.acRate}%` : "—"}</td>
-                  <td className="py-2 px-2.5 text-right font-mono">{r.medRating ?? "—"}</td>
-                  <td className="py-2 px-2.5 text-right font-mono">{r.maxRating ?? "—"}</td>
                 </tr>
-              ))}
+              ) : (
+                rows.map((r) => (
+                  <tr key={r.tag} className="border-b border-slate-300/30 dark:border-slate-800/50 hover:bg-slate-500/5 transition">
+                    <td className="py-2 px-2.5 font-medium text-primary-ui">
+                      <button
+                        type="button"
+                        onClick={() => onJumpToTopic(r.tag)}
+                        className="hover:text-accent-ui inline-flex items-center gap-1 text-left transition"
+                        title={`Drill ${r.tag} in Upsolve Queue`}
+                      >
+                        <span>{r.tag}</span>
+                        <ArrowUpRight className="w-3 h-3 opacity-50" />
+                      </button>
+                    </td>
+                    <td className="py-2 px-2.5">
+                      <span className={`px-2 py-0.5 rounded border ${badgeClass(r.verdict)}`}>{r.verdict}</span>
+                    </td>
+                    <td className="py-2 px-2.5 text-right font-mono">{r.ok}</td>
+                    <td className="py-2 px-2.5 text-right font-mono text-gap-ui">{r.fail}</td>
+                    <td className="py-2 px-2.5 text-right font-mono">{r.ok + r.fail ? `${r.acRate}%` : "—"}</td>
+                    <td className="py-2 px-2.5 text-right font-mono">{r.medRating ?? "—"}</td>
+                    <td className="py-2 px-2.5 text-right font-mono">{r.maxRating ?? "—"}</td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

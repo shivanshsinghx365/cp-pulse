@@ -166,6 +166,7 @@ export function analyzeProfile(
   }
 
   const okByTag = new Map<string, number[]>();
+  const okCountByTag = new Map<string, number>();
   const failByTag = new Map<string, number>();
   const cfUnsolved: UpsolveItem[] = [];
   const cfGoodSolves: SolvedHighlight[] = [];
@@ -179,6 +180,7 @@ export function analyzeProfile(
       cfSolvedCount++;
       if (item.rating) cfRatingCount.set(item.rating, (cfRatingCount.get(item.rating) || 0) + 1);
       for (const t of item.tags) {
+        okCountByTag.set(t, (okCountByTag.get(t) || 0) + 1);
         const arr = okByTag.get(t) || [];
         if (item.rating) arr.push(item.rating);
         okByTag.set(t, arr);
@@ -211,7 +213,7 @@ export function analyzeProfile(
         numericRating: item.rating,
         tags: item.tags,
         reason: `${item.wasContest ? "Contest attempt" : "Practice attempt"} & unsolved (${vStr || "WA"})`,
-        priorityScore: basePrio + Math.min(3, totalFails - 1) - (item.rating ? Math.min(4, Math.abs(item.rating - targetCfMin) / 250) : 1),
+        priorityScore: basePrio + Math.max(0, Math.min(3, totalFails - 1)) - (item.rating ? Math.min(4, Math.abs(item.rating - targetCfMin) / 250) : 1),
         bucket: "attempted_unsolved",
         ts: item.ts,
       });
@@ -244,17 +246,14 @@ export function analyzeProfile(
   ];
 
   const allAuditTags = Array.from(
-    new Set([...coreTags, ...okByTag.keys(), ...failByTag.keys()])
+    new Set([...coreTags, ...okCountByTag.keys(), ...failByTag.keys()])
   );
 
   const cfAudit: TagAuditRow[] = cf
     ? allAuditTags
         .map((tag) => {
           const ratings = (okByTag.get(tag) || []).slice().sort((a, b) => a - b);
-          let okTotal = 0;
-          for (const item of cfProbMap.values()) {
-            if (item.ok && item.tags.includes(tag)) okTotal++;
-          }
+          const okTotal = okCountByTag.get(tag) || 0;
           const fail = failByTag.get(tag) || 0;
           const tot = okTotal + fail;
           const acRate = tot ? Math.round((100 * okTotal) / tot) : 0;

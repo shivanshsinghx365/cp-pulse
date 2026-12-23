@@ -88,7 +88,7 @@ export function PerformanceTab({
   const cfBPct = cfBRow && cfBRow.total ? Math.round((100 * cfBRow.solved) / cfBRow.total) : null;
 
   function standingBadge(delta: number | null, earlyPct: number | null) {
-    if (delta === null && earlyPct === null) return { label: "No LC Data", cls: "pill-inactive" };
+    if (delta === null && earlyPct === null) return { label: "No Data", cls: "pill-inactive" };
     if ((delta ?? 0) >= 10 && (earlyPct ?? 100) >= 75) return { label: "Good · Climbing", cls: "badge-ok" };
     if ((delta ?? 0) < -25 || (earlyPct !== null && earlyPct < 60)) return { label: "Needs Focus", cls: "badge-gap" };
     return { label: "Average · Steady", cls: "badge-warn" };
@@ -308,10 +308,18 @@ export function PerformanceTab({
             </p>
           </div>
           <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
-            {diagnosis.upsolveQueue
-              .filter((i) => i.bucket === "attempted_unsolved" || i.bucket === "missed_contest")
-              .slice(0, 15)
-              .map((q) => (
+            {(() => {
+              const struggling = diagnosis.upsolveQueue
+                .filter((i) => i.bucket === "attempted_unsolved" || i.bucket === "missed_contest")
+                .slice(0, 15);
+              if (struggling.length === 0) {
+                return (
+                  <div className="text-xs text-muted-ui">
+                    No unsolved attempts or missed contest problems found right now.
+                  </div>
+                );
+              }
+              return struggling.map((q) => (
                 <a
                   key={q.key}
                   href={q.url}
@@ -331,7 +339,8 @@ export function PerformanceTab({
                     <ExternalLink className="w-3 h-3" />
                   </span>
                 </a>
-              ))}
+              ));
+            })()}
           </div>
         </div>
 

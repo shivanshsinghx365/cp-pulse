@@ -24,24 +24,46 @@ export async function fetchLiveCodeforces(handle: string): Promise<LiveCfResult>
   const clean = encodeURIComponent(handle.trim());
   const [infoRes, ratingRes, statusRes] = await Promise.all([
     fetch(`https://codeforces.com/api/user.info?handles=${clean}`),
-    fetch(`https://codeforces.com/api/user.rating?handle=${clean}`),
-    fetch(`https://codeforces.com/api/user.status?handle=${clean}&from=1&count=3000`),
+    fetch(`https://codeforces.com/api/user.rating?handle=${clean}`).catch(() => null),
+    fetch(`https://codeforces.com/api/user.status?handle=${clean}&from=1&count=3000`).catch(() => null),
   ]);
 
-  const [infoJ, ratingJ, statusJ] = await Promise.all([
-    infoRes.json(),
-    ratingRes.json(),
-    statusRes.json(),
-  ]);
-
-  if (infoJ.status !== "OK") {
+  if (!infoRes.ok) {
+    throw new Error(`Codeforces API error (HTTP ${infoRes.status}). Please retry in a moment.`);
+  }
+  const infoJ = await infoRes.json();
+  if (infoJ.status !== "OK" || !infoJ.result?.[0]) {
     throw new Error(infoJ.comment || `Codeforces handle "${handle}" not found`);
+  }
+
+  let ratingHistory: CfRatingPoint[] = [];
+  if (ratingRes?.ok) {
+    try {
+      const ratingJ = await ratingRes.json();
+      if (ratingJ.status === "OK" && Array.isArray(ratingJ.result)) {
+        ratingHistory = ratingJ.result;
+      }
+    } catch {
+      // Keep empty rating history on transient parse error
+    }
+  }
+
+  let submissions: CfSubmission[] = [];
+  if (statusRes?.ok) {
+    try {
+      const statusJ = await statusRes.json();
+      if (statusJ.status === "OK" && Array.isArray(statusJ.result)) {
+        submissions = statusJ.result;
+      }
+    } catch {
+      // Keep empty submissions on transient parse error
+    }
   }
 
   return {
     info: infoJ.result[0],
-    ratingHistory: ratingJ.status === "OK" ? ratingJ.result : [],
-    submissions: statusJ.status === "OK" ? statusJ.result : [],
+    ratingHistory,
+    submissions,
   };
 }
 

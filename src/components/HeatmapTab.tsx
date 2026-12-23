@@ -43,6 +43,7 @@ export function HeatmapTab({ contests, weakTags, progress, onToggleStatus }: Pro
   const [tierId, setTierId] = useState("LC_ALL");
   const [hideGeneric, setHideGeneric] = useState(true);
   const [drill, setDrill] = useState<{ slot: string; tag: string } | null>(null);
+  const [drillStatus, setDrillStatus] = useState<"all" | "todo" | "done" | "revisit">("all");
   const drillRef = useRef<HTMLDivElement | null>(null);
 
   const def = TIER_DEFS.find((t) => t.id === tierId) || TIER_DEFS[0];
@@ -105,6 +106,16 @@ export function HeatmapTab({ contests, weakTags, progress, onToggleStatus }: Pro
       .sort((a, b) => b.startTime - a.startTime);
   }, [filteredProbs, drill]);
 
+  const drillDoneCount = useMemo(
+    () => drillProbs.filter((q) => progress[makeProblemKey(q.platform, q.id)]?.status === "done").length,
+    [drillProbs, progress]
+  );
+
+  const visibleDrillProbs = useMemo(() => {
+    if (drillStatus === "all") return drillProbs;
+    return drillProbs.filter((q) => (progress[makeProblemKey(q.platform, q.id)]?.status || "todo") === drillStatus);
+  }, [drillProbs, drillStatus, progress]);
+
   const slotGridCols =
     def.slots.length === 4
       ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
@@ -113,7 +124,12 @@ export function HeatmapTab({ contests, weakTags, progress, onToggleStatus }: Pro
       : "grid-cols-2 sm:grid-cols-4 lg:grid-cols-8";
 
   function handleCellClick(slot: string, tag: string) {
+    if (drill && drill.slot === slot && drill.tag === tag) {
+      setDrill(null);
+      return;
+    }
     setDrill({ slot, tag });
+    setDrillStatus("all");
     if (window.innerWidth < 1024) {
       setTimeout(() => drillRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
     }
@@ -257,18 +273,57 @@ export function HeatmapTab({ contests, weakTags, progress, onToggleStatus }: Pro
         </div>
 
         <div ref={drillRef} className="surface-card rounded-2xl p-4 sm:p-5 space-y-3 lg:sticky lg:top-4">
-          <div>
-            <h3 className="text-sm font-semibold text-primary-ui">
-              {drill ? `${def.label} · ${drill.slot} · ${drill.tag}` : "Problem Drill-Down"}
-            </h3>
-            <p className="text-xs text-muted-ui">
-              {drill
-                ? `${drillProbs.length} matching problems in the past 12 months`
-                : "Click any cell in the heatmap to list matching questions here."}
-            </p>
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <h3 className="text-sm font-semibold text-primary-ui truncate">
+                {drill ? `${def.label} · ${drill.slot} · ${drill.tag}` : "Problem Drill-Down"}
+              </h3>
+              <p className="text-xs text-muted-ui">
+                {drill
+                  ? `${drillProbs.length} problems · ${drillDoneCount}/${drillProbs.length} done`
+                  : "Click any cell in the heatmap to list matching questions here."}
+              </p>
+            </div>
+            {drill && (
+              <button
+                onClick={() => setDrill(null)}
+                className="pill-inactive text-xs px-2 py-1 rounded-lg shrink-0"
+              >
+                Clear
+              </button>
+            )}
           </div>
+
+          {drill && drillProbs.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  ["all", "All"],
+                  ["todo", "Todo"],
+                  ["revisit", "Revisit"],
+                  ["done", "Done"],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  onClick={() => setDrillStatus(id)}
+                  className={`text-xs px-2.5 py-1 rounded-lg border transition ${
+                    drillStatus === id ? "btn-primary" : "pill-inactive"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
-            {drillProbs.map((q) => {
+            {drill && visibleDrillProbs.length === 0 && (
+              <div className="surface-inset p-4 rounded-xl text-center text-xs text-muted-ui">
+                No {drillStatus === "all" ? "" : `${drillStatus} `}problems in this cell.
+              </div>
+            )}
+            {visibleDrillProbs.map((q) => {
               const pKey = makeProblemKey(q.platform, q.id);
               const st = progress[pKey]?.status || "todo";
               return (
@@ -288,7 +343,7 @@ export function HeatmapTab({ contests, weakTags, progress, onToggleStatus }: Pro
                     </a>
                     <div className="text-xs text-muted-ui mt-0.5 flex items-center gap-1.5 flex-wrap">
                       <span>{q.contestTitle} · {q.dateStr}</span>
-                      <span className={`${difficultyBadgeClass(q.difficulty, q.platform === "LeetCode" ? null : q.rating)} font-mono px-1.5 py-0.2 rounded`}>
+                      <span className={`${difficultyBadgeClass(q.difficulty, q.platform === "LeetCode" ? null : q.rating)} font-mono px-1.5 py-0.5 rounded`}>
                         {q.platform === "LeetCode" ? q.difficulty : (q.rating ?? q.difficulty)}
                       </span>
                     </div>
