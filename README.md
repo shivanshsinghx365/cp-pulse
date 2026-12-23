@@ -1,17 +1,50 @@
-# CP Pulse — Rolling 12-Month Contest Tracker, Gap Analyzer & Private Upsolve Hub
+# CP Pulse
 
-[![Open CP Pulse](https://img.shields.io/badge/Open_CP_Pulse-Live_App-0ea5e9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://shivanshsinghx365.github.io/cp-pulse/)
+**Rolling 12-month competitive programming tracker, gap analyzer & private upsolve hub** covering **LeetCode (Weekly, Biweekly & POTD)**, **Codeforces (Div. 4 / 3 / 2 / 1+2)**, and **AtCoder ABC** over a **rolling 365-day sliding window**.
 
-A GitHub Pages–hosted competitive programming analytics & upsolve tracker covering **LeetCode (Weekly, Biweekly & POTD)**, **Codeforces (Div. 4 / 3 / 2 / 1+2)**, and **AtCoder ABC** over a **rolling 365-day sliding window**.
+[![Open CP Pulse](https://img.shields.io/badge/Live_App-CP_Pulse-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white)](https://shivanshsinghx365.github.io/cp-pulse/)
+[![React](https://img.shields.io/badge/React-18-149eca?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Firebase](https://img.shields.io/badge/Firebase-Auth_%26_Firestore-ffca28?style=flat-square&logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![GitHub Pages](https://img.shields.io/badge/Deployed-GitHub_Pages-181717?style=flat-square&logo=github&logoColor=white)](https://shivanshsinghx365.github.io/cp-pulse/)
+
+---
+
+## Features
+
+- **POTD & Dynamic Upsolve Queue**
+  - Today's LeetCode Problem of the Day with live fallback via Cloudflare Worker and related 12-month contest follow-ups.
+  - Prioritized upsolve buckets with live counts (**Tried & Unsolved**, **Contest Missed**, **Recent POTDs**, **POTD Match**, **Topic Growth**), rating-accurate Early/Late filtering, search, pagination, and one-click filter reset.
+  - Status tracking (`Todo` / `Done` / `Revisit`), per-problem notes, and owner-only **Gemini AI Coach** hints (cached in memory across tab switches).
+- **Performance Overview**
+  - Cross-platform standing cards for Codeforces, AtCoder, and LeetCode with recent deltas, topic health split, top clean wins, and highest-priority struggling problems.
+- **Weak Points & Tag Audit**
+  - Codeforces rating distribution, attended contest slot consistency (`A–D` on CF, `Q1–Q4` on LC), and a **sortable Tag-by-Tag Audit table** where clicking any topic jumps directly to matching upsolve drills.
+- **1-Year Contest Heatmap**
+  - Topic × question-slot frequency heatmap across LeetCode Weekly/Biweekly, Codeforces Div. 1+2/2/3/4, and AtCoder ABC, with toggleable generic tags and a drill-down panel with `done/total` progress and status filters.
+- **Resilient Live Fetching & Theme Support**
+  - Independent `Promise.allSettled` fetching per platform (partial failures never wipe healthy data), Enter-key submission on the handle bar, stale-request protection, dismissible error banners, and dark/light mode.
 
 ---
 
 ## Security & Guest vs. Owner Design
+
 - **Guest Mode (Zero Login Required):** Visitors can explore the public 12-month contest heatmap, today's LeetCode POTD, and enter **their own** Codeforces / AtCoder / LeetCode handles to analyze their profile live in-browser. **Guests never read or write to your Firebase and never see your handles, ratings, notes, or Gemini API key.**
 - **Owner Mode (Google Sign-In via Firebase Auth):** Signing in as the repository owner unlocks:
   - Persistent **Tickmarks (`Todo` / `Done` / `Revisit`)** and **Per-Problem Notes** in Cloud Firestore.
   - **Auto-synced private handles & snapshot** stored in `cp_pulse_users/{uid}/private/*`.
   - **Owner-only Gemini AI Coach** (your Gemini API key is stored strictly inside your private Firestore document, protected by `firestore.rules` — **never** bundled into the public repo or `dist/`).
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 18, TypeScript 5, Vite 6, Tailwind CSS 4, `lucide-react`
+- **Auth & Persistence:** Firebase Auth (Google Sign-In) & Cloud Firestore (owner-only rules)
+- **Live Data Proxy:** Cloudflare Worker (`worker/cp-proxy.js`) for LeetCode GraphQL CORS & live POTD fallback; native CORS APIs for Codeforces & AtCoder (`kenkoooo.com`)
+- **AI Coach:** Google Gemini API (`v1beta/models` dynamic Flash discovery with fallback)
+- **Automation & Hosting:** Daily GitHub Actions workflow (`scripts/sync_all.py`) syncing `public/data/*.json` and deploying to GitHub Pages
 
 ---
 
@@ -23,10 +56,10 @@ A GitHub Pages–hosted competitive programming analytics & upsolve tracker cove
    - Enable **Google** (one-click OAuth).
    - Go to **Authentication → Settings → Authorized domains** → **Add domain** → add `<YOUR_USERNAME>.github.io`.
 3. Go to **Firestore Database → Create database** (Production mode).
-4. Paste the rules from `firestore.rules` (replacing `YOUR_OWNER_EMAIL@gmail.com` with your Google email) and **Publish**.
+4. Paste the rules from `firestore.rules` (replacing the email inside `isOwner()` with your Google email) and **Publish**.
 
 ### 2. Deploy the Free Cloudflare Worker (for Live LeetCode & POTD)
-Codeforces (`codeforces.com/api/*`) and AtCoder (`kenkoooo.com/atcoder/proxy/...`) work directly in the browser via CORS, while LeetCode's GraphQL API blocks browser CORS. A tiny free-tier Cloudflare Worker solves this:
+Codeforces (`codeforces.com/api/*`) and AtCoder (`kenkoooo.com/atcoder/proxy/...`) work directly in the browser via CORS, while LeetCode's GraphQL API blocks browser CORS. A free-tier Cloudflare Worker solves this:
 1. Open `worker/cp-proxy.js` and add your GitHub Pages origin (`https://<YOUR_USERNAME>.github.io`) to `ALLOWED_ORIGINS`.
 2. Deploy using **either** method:
    - **Option A (CLI, Node 20+):**
@@ -59,8 +92,9 @@ Codeforces (`codeforces.com/api/*`) and AtCoder (`kenkoooo.com/atcoder/proxy/...
 ---
 
 ## FAQ & How It Stays Up to Date Automatically
-- **Why do Guests and Owner both see `214 Contests` and the same Heatmap?**
-  That count (`public/data/contests_1yr.json`) is the **global public catalog** of all LeetCode Weekly/Biweekly, Codeforces Div 1–4, and AtCoder ABC contests held worldwide in the last 365 days — not personal user data. For Guests, the heatmap shows global topic frequencies with zero personal weak-tag highlights or tickmarks.
+
+- **Why do Guests and Owner see the same contest count (200+ contests) and Heatmap?**
+  That dataset (`public/data/contests_1yr.json`) is the **global public catalog** of LeetCode Weekly/Biweekly, Codeforces Div 1–4, and AtCoder ABC contests held worldwide in the last 365 days — not personal user data. For Guests, the heatmap shows global topic frequencies with zero personal weak-tag highlights or tickmarks.
 - **How do ratings & missed problems stay fresh?**
   - **Codeforces:** Fetched live in-browser (`codeforces.com/api/*`).
   - **AtCoder:** Submissions & rating history fetched live in-browser (`kenkoooo.com` + `kenkoooo.com/atcoder/proxy/...`).
@@ -73,8 +107,16 @@ Codeforces (`codeforces.com/api/*`) and AtCoder (`kenkoooo.com/atcoder/proxy/...
 ---
 
 ## Local Development
+
 ```bash
 npm install
 python scripts/sync_all.py --public-only   # refreshes public/data/*.json
 npm run dev
+```
+
+For a production build check:
+
+```bash
+npm run build
+npm run preview
 ```
