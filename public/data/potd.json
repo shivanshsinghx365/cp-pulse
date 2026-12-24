@@ -1,24 +1,38 @@
 {
-  "updatedAt": 1798010256,
+  "updatedAt": 1798097329,
   "today": {
-    "date": "2026-12-23",
-    "id": "2262",
-    "title": "Total Appeal of A String",
-    "slug": "total-appeal-of-a-string",
-    "url": "https://leetcode.com/problems/total-appeal-of-a-string/",
-    "difficulty": "Hard",
+    "date": "2026-12-24",
+    "id": "319",
+    "title": "Bulb Switcher",
+    "slug": "bulb-switcher",
+    "url": "https://leetcode.com/problems/bulb-switcher/",
+    "difficulty": "Medium",
     "rawTags": [
-      "Hash Table",
-      "String",
-      "Dynamic Programming"
+      "Math",
+      "Brainteaser"
     ],
     "tags": [
-      "Hash Table / Set",
-      "Strings",
-      "Dynamic Programming"
+      "Math",
+      "Constructive & Ad-hoc"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-24",
+      "id": "319",
+      "title": "Bulb Switcher",
+      "slug": "bulb-switcher",
+      "url": "https://leetcode.com/problems/bulb-switcher/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Math",
+        "Brainteaser"
+      ],
+      "tags": [
+        "Math",
+        "Constructive & Ad-hoc"
+      ]
+    },
     {
       "date": "2026-12-23",
       "id": "2262",
