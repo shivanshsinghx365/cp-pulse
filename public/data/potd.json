@@ -1,22 +1,44 @@
 {
-  "updatedAt": 1798097329,
+  "updatedAt": 1798184548,
   "today": {
-    "date": "2026-12-24",
-    "id": "319",
-    "title": "Bulb Switcher",
-    "slug": "bulb-switcher",
-    "url": "https://leetcode.com/problems/bulb-switcher/",
+    "date": "2026-12-25",
+    "id": "672",
+    "title": "Bulb Switcher II",
+    "slug": "bulb-switcher-ii",
+    "url": "https://leetcode.com/problems/bulb-switcher-ii/",
     "difficulty": "Medium",
     "rawTags": [
       "Math",
-      "Brainteaser"
+      "Bit Manipulation",
+      "Depth-First Search",
+      "Breadth-First Search"
     ],
     "tags": [
       "Math",
-      "Constructive & Ad-hoc"
+      "Bit Manipulation",
+      "DFS / BFS / Traversal"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-25",
+      "id": "672",
+      "title": "Bulb Switcher II",
+      "slug": "bulb-switcher-ii",
+      "url": "https://leetcode.com/problems/bulb-switcher-ii/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Math",
+        "Bit Manipulation",
+        "Depth-First Search",
+        "Breadth-First Search"
+      ],
+      "tags": [
+        "Math",
+        "Bit Manipulation",
+        "DFS / BFS / Traversal"
+      ]
+    },
     {
       "date": "2026-12-24",
       "id": "319",
