@@ -1,25 +1,46 @@
 {
-  "updatedAt": 1798184548,
+  "updatedAt": 1798269565,
   "today": {
-    "date": "2026-12-25",
-    "id": "672",
-    "title": "Bulb Switcher II",
-    "slug": "bulb-switcher-ii",
-    "url": "https://leetcode.com/problems/bulb-switcher-ii/",
-    "difficulty": "Medium",
+    "date": "2026-12-26",
+    "id": "3842",
+    "title": "Toggle Light Bulbs",
+    "slug": "toggle-light-bulbs",
+    "url": "https://leetcode.com/problems/toggle-light-bulbs/",
+    "difficulty": "Easy",
     "rawTags": [
-      "Math",
-      "Bit Manipulation",
-      "Depth-First Search",
-      "Breadth-First Search"
+      "Array",
+      "Hash Table",
+      "Sorting",
+      "Simulation"
     ],
     "tags": [
-      "Math",
-      "Bit Manipulation",
-      "DFS / BFS / Traversal"
+      "Arrays & Matrix / Grid",
+      "Hash Table / Set",
+      "Sorting",
+      "Implementation & Simulation"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-26",
+      "id": "3842",
+      "title": "Toggle Light Bulbs",
+      "slug": "toggle-light-bulbs",
+      "url": "https://leetcode.com/problems/toggle-light-bulbs/",
+      "difficulty": "Easy",
+      "rawTags": [
+        "Array",
+        "Hash Table",
+        "Sorting",
+        "Simulation"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Hash Table / Set",
+        "Sorting",
+        "Implementation & Simulation"
+      ]
+    },
     {
       "date": "2026-12-25",
       "id": "672",
