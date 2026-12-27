@@ -1,26 +1,42 @@
 {
-  "updatedAt": 1798269565,
+  "updatedAt": 1798355945,
   "today": {
-    "date": "2026-12-26",
-    "id": "3842",
-    "title": "Toggle Light Bulbs",
-    "slug": "toggle-light-bulbs",
-    "url": "https://leetcode.com/problems/toggle-light-bulbs/",
+    "date": "2026-12-27",
+    "id": "3894",
+    "title": "Traffic Signal Color",
+    "slug": "traffic-signal-color",
+    "url": "https://leetcode.com/problems/traffic-signal-color/",
     "difficulty": "Easy",
     "rawTags": [
-      "Array",
-      "Hash Table",
-      "Sorting",
+      "Math",
+      "String",
       "Simulation"
     ],
     "tags": [
-      "Arrays & Matrix / Grid",
-      "Hash Table / Set",
-      "Sorting",
+      "Math",
+      "Strings",
       "Implementation & Simulation"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-27",
+      "id": "3894",
+      "title": "Traffic Signal Color",
+      "slug": "traffic-signal-color",
+      "url": "https://leetcode.com/problems/traffic-signal-color/",
+      "difficulty": "Easy",
+      "rawTags": [
+        "Math",
+        "String",
+        "Simulation"
+      ],
+      "tags": [
+        "Math",
+        "Strings",
+        "Implementation & Simulation"
+      ]
+    },
     {
       "date": "2026-12-26",
       "id": "3842",
