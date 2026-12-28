@@ -1,24 +1,38 @@
 {
-  "updatedAt": 1798355945,
+  "updatedAt": 1798445590,
   "today": {
-    "date": "2026-12-27",
-    "id": "3894",
-    "title": "Traffic Signal Color",
-    "slug": "traffic-signal-color",
-    "url": "https://leetcode.com/problems/traffic-signal-color/",
-    "difficulty": "Easy",
+    "date": "2026-12-28",
+    "id": "3964",
+    "title": "Minimum Lights to Illuminate a Road",
+    "slug": "minimum-lights-to-illuminate-a-road",
+    "url": "https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/",
+    "difficulty": "Medium",
     "rawTags": [
-      "Math",
-      "String",
-      "Simulation"
+      "Array",
+      "Prefix Sum"
     ],
     "tags": [
-      "Math",
-      "Strings",
-      "Implementation & Simulation"
+      "Arrays & Matrix / Grid",
+      "Prefix Sum & Diff Array"
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-28",
+      "id": "3964",
+      "title": "Minimum Lights to Illuminate a Road",
+      "slug": "minimum-lights-to-illuminate-a-road",
+      "url": "https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/",
+      "difficulty": "Medium",
+      "rawTags": [
+        "Array",
+        "Prefix Sum"
+      ],
+      "tags": [
+        "Arrays & Matrix / Grid",
+        "Prefix Sum & Diff Array"
+      ]
+    },
     {
       "date": "2026-12-27",
       "id": "3894",
