@@ -1,22 +1,38 @@
 {
-  "updatedAt": 1798792011,
+  "updatedAt": 1798876004,
   "today": {
-    "date": "2027-01-01",
-    "id": "278",
-    "title": "First Bad Version",
-    "slug": "first-bad-version",
-    "url": "https://leetcode.com/problems/first-bad-version/",
+    "date": "2027-01-02",
+    "id": "1796",
+    "title": "Second Largest Digit in a String",
+    "slug": "second-largest-digit-in-a-string",
+    "url": "https://leetcode.com/problems/second-largest-digit-in-a-string/",
     "difficulty": "Easy",
     "rawTags": [
-      "Binary Search",
-      "Interactive"
+      "Hash Table",
+      "String"
     ],
     "tags": [
-      "Binary / Ternary Search",
-      "Interactive & Comm"
+      "Hash Table / Set",
+      "Strings"
     ]
   },
   "recent": [
+    {
+      "date": "2027-01-02",
+      "id": "1796",
+      "title": "Second Largest Digit in a String",
+      "slug": "second-largest-digit-in-a-string",
+      "url": "https://leetcode.com/problems/second-largest-digit-in-a-string/",
+      "difficulty": "Easy",
+      "rawTags": [
+        "Hash Table",
+        "String"
+      ],
+      "tags": [
+        "Hash Table / Set",
+        "Strings"
+      ]
+    },
     {
       "date": "2027-01-01",
       "id": "278",
